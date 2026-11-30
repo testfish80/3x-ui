@@ -684,7 +684,6 @@ update_x-ui() {
     # config_after_update's CLI calls never run them on the same database at once (#6728).
     echo -e "${green}Migrating database...${plain}"
     "${xui_folder}/x-ui" migrate
-    setup_fail2ban
 
     if [[ $release == "alpine" ]]; then
         echo -e "${green}Installing startup unit x-ui.rc...${plain}"

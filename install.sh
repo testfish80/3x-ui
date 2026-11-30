@@ -1961,7 +1961,6 @@ install_x-ui() {
     chmod +x /usr/bin/x-ui
     mkdir -p /var/log/x-ui
     config_after_install
-    setup_fail2ban "$fail2ban_mode"
 
     # Etckeeper compatibility
     if [ -d "/etc/.git" ]; then

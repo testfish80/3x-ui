@@ -3907,9 +3907,11 @@ if [[ $# -gt 0 ]]; then
         "banlog")
             check_install 0 && show_banlog 0
             ;;
-        "setup-fail2ban")
-            setup_fail2ban_for_lifecycle "${2:-update}"
-            ;;
+        # Fork: do not auto-install fail2ban on install/update.
+        # The installer hook was removed here on purpose, so
+        # install.sh / update.sh skip fail2ban auto-setup.
+        # Manual install from the IP Limit menu still works
+        # via install_iplimit.
         "update")
             check_install 0 && update 0
             ;;
